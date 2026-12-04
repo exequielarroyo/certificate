@@ -1,0 +1,64 @@
+body { font-family: system-ui, sans-serif; background: #e9eee4; margin: 0; padding: 1rem; color: #2b2b2b; }
+.controls { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; max-width: 1400px; margin: 0 auto .5rem; }
+.spacer { flex: 1; }
+.btn { background: #7cb342; color: #fff; border: 0; padding: .5rem 1rem; border-radius: 4px; cursor: pointer; font-size: 1rem; display: inline-block; }
+.btn.secondary { background: #555; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+#status { text-align: center; margin: 0; }
+
+#stage { position: relative; max-width: 1400px; margin: 0 auto; aspect-ratio: 1400 / 990; overflow: hidden; box-shadow: 0 4px 16px #0004; background: #fff; }
+#slide { position: absolute; top: 0; left: 0; transform-origin: top left; transition: opacity .5s ease; }
+#slide.fade { opacity: 0; }
+#progress { max-width: 1400px; margin: 6px auto; height: 4px; background: #cfd8c4; }
+#bar { height: 100%; width: 0; background: #7cb342; }
+
+/* Certificate: fixed 1400x990 canvas, scaled to fit */
+.cert { position: relative; width: 1400px; height: 990px; background: linear-gradient(135deg, #f1f8e9 0%, #fff 40%, #fff 70%, #eef6e6 100%); overflow: hidden; text-align: center; color: #333; }
+.cert svg.deco { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cert > * { position: absolute; }
+.cert .logos { top: 40px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 50px; height: 100px; }
+.cert .logos img { height: 86px; width: auto; object-fit: contain; }
+.cert .title { top: 150px; left: 80px; right: 80px; height: 115px; display: flex; align-items: center; justify-content: center; white-space: nowrap; font: 500 88px/1.05 'Cormorant Garamond', serif; text-transform: uppercase; }
+.cert .title span { display: block; text-align: center; }
+.cert .award { top: 270px; left: 0; right: 0; font: 500 54px 'Cormorant Garamond', serif; }
+.cert .presented { top: 335px; left: 0; right: 0; font: 500 24px 'Cormorant Garamond', serif; text-transform: uppercase; }
+.cert .name { top: 375px; left: 170px; right: 170px; white-space: nowrap; font: 400 130px/1.2 'Mrs Saint Delafield', cursive; }
+.cert .line { top: 505px; left: 290px; width: 820px; border-top: 1px solid #2e3a9c; }
+.cert .tagline { top: 548px; left: 230px; right: 230px; white-space: nowrap; font: italic 700 22px 'Playfair Display', serif; }
+.cert .desc { top: 585px; left: 230px; right: 230px; height: 140px; overflow: hidden; font: italic 400 21px/1.5 'Playfair Display', serif; }
+.cert .date { top: 725px; left: 0; right: 0; font: 400 24px 'Playfair Display', serif; }
+.cert .seal { top: 765px; left: 635px; width: 130px; height: 130px; }
+.cert .gold { box-sizing: border-box; border-radius: 50%; border: 8px dotted #c9961a; background: radial-gradient(circle at 40% 35%, #fff3a0 0%, #e2b52a 60%, #a8780f 100%); box-shadow: inset 0 0 0 3px #f6dc7a, inset 0 0 14px 4px #a8780f66; }
+.cert .sigline { bottom: 46px; left: 100px; right: 100px; border-top: 1px solid #8bc34a; }
+.cert .sigs { bottom: 20px; left: 180px; right: 180px; display: flex; justify-content: space-around; }
+.cert .sig b { display: block; font: 700 32px/1 'Playfair Display', serif; padding-bottom: 8px; }
+.cert .sig span { display: block; font: 400 24px/1 'Playfair Display', serif; padding-top: 4px; }
+
+/* AI Glass layout */
+#bgVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+#stage.glass #bgVideo { display: block; }
+.cert .team { display: none; }
+.cert.glass { background: transparent; background-size: cover; background-position: center; color: #1b2340; }
+.cert.glass .panel { left: 60px; top: 45px; width: 1280px; height: 900px; border-radius: 40px; background: rgba(255,255,255,.42); border: 1px solid rgba(255,255,255,.85); box-shadow: 0 20px 60px rgba(90,110,200,.18), inset 0 1px 0 #fff; backdrop-filter: blur(0px) saturate(140%); -webkit-backdrop-filter: blur(0px) saturate(140%); }
+.cert.glass.export .panel { backdrop-filter: none; -webkit-backdrop-filter: none; background: transparent; box-shadow: none; border: 2px solid rgba(255,255,255,.95); }
+.cert.glass.export .sig { background: transparent; }
+.cert.glass .logos { top: 75px; height: 64px; gap: 60px; }
+.cert.glass .logos img { height: 64px; }
+.cert.glass .title { top: 165px; height: 115px; text-transform: none; font: 600 64px/1.1 'Sora', sans-serif; letter-spacing: -1px; color: #151b3b; }
+.cert.glass .award { top: 292px; font: 600 18px 'Inter', sans-serif; letter-spacing: 10px; color: #5b6cff; }
+.cert.glass .presented { top: 332px; font: 400 18px 'Inter', sans-serif; letter-spacing: 2px; color: #6a7190; text-transform: none; }
+.cert.glass .name { top: 360px; left: 150px; right: 150px; font: 300 96px/1.2 'Outfit', sans-serif; color: #1b2340; }
+.cert.glass .team { display: block; top: 488px; left: 0; right: 0; font: 500 22px 'Inter', sans-serif; color: #5b6cff; }
+.cert.glass .line { top: 530px; left: 570px; width: 260px; height: 4px; border: 0; border-radius: 2px; background: linear-gradient(90deg, #7ee8fa, #a78bfa, #f9a8d4); }
+.cert.glass .tagline { top: 556px; left: 160px; right: 160px; font: italic 600 22px 'Inter', sans-serif; color: #3b4cca; }
+.cert.glass .desc { top: 598px; left: 160px; right: 160px; height: 135px; font: 400 20px/1.6 'Inter', sans-serif; color: #343b5a; }
+.cert.glass .date { top: 742px; font: 500 20px 'Inter', sans-serif; color: #6a7190; }
+.cert.glass .seal { top: 784px; left: 672px; width: 56px; height: 56px; }
+.cert.glass .orb { box-sizing: border-box; border-radius: 50%; border: 4px solid #b9a6fb; background: radial-gradient(circle at 35% 30%, #fff 0%, #e3ebff 55%, #bccaff 100%); }
+.cert.glass .sigline { display: none; }
+.cert.glass .sigs { bottom: 60px; left: 140px; right: 140px; justify-content: space-between; }
+.cert.glass .sig { background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.9); border-radius: 18px; padding: 8px 26px; min-width: 260px; }
+.cert.glass .sig b { font: 600 24px/1.2 'Sora', sans-serif; padding: 0; color: #151b3b; }
+.cert.glass .sig span { font: 400 17px/1.3 'Inter', sans-serif; color: #6a7190; padding: 0; }
+
+

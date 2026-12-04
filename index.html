@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer Awards 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600&family=Outfit:wght@300;400&family=Sora:wght@400;600&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<div class="controls">
+  <button id="prevBtn" class="btn" title="Previous (←)">⏮</button>
+  <button id="playBtn" class="btn" title="Play / Pause (Space)">⏸ Pause</button>
+  <button id="nextBtn" class="btn" title="Next (→)">⏭</button>
+  <label>Layout
+    <select id="layout">
+      <option value="classic">Classic Green</option>
+      <option value="glass">AI Glass (light)</option>
+    </select>
+  </label>
+  <label>Every
+    <select id="interval">
+      <option value="4000">4s</option>
+      <option value="6000" selected>6s</option>
+      <option value="10000">10s</option>
+      <option value="15000">15s</option>
+    </select>
+  </label>
+  <span id="counter"></span>
+  <span class="spacer"></span>
+  <label class="btn secondary">Load CSV<input type="file" id="csvFile" accept=".csv" hidden></label>
+  <button id="pdfBtn" class="btn" disabled>Print all to PDF</button>
+</div>
+<p id="status"></p>
+<div id="stage"><video id="bgVideo" src="assets/bg.mp4" muted loop playsinline preload="auto"></video><div id="slide"></div></div>
+<div id="progress"><div id="bar"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="assets/logos.js?v=3"></script>
+<script src="assets/frames.js?v=5"></script>
+<script src="app.js?v=5"></script>
+</body>
+</html>
