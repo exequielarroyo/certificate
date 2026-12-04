@@ -1,0 +1,10 @@
+Employee,Team,Award,Description,Signatories
+Glydel Gorospe,Doraemon,The Commit-ment Award,"""Some commits go beyond the codebase.""
+
+For someone whose commitment goes beyond assigned tickets and sprint responsibilities. From investigating issues and supporting testing to providing valuable code reviews and preparing creative feature demos, she consistently steps up for the team. Her strong business and technical understanding, sense of ownership, and willingness to take on additional responsibilities make her a dependable teammate and a natural leader.",Milbert Baguios|Tech Lead;Charisa Taguibao-Santos|Captain;Carlo Ricohermoso|Manager
+Mark Jefferson del Rosario,Doraemon,The Kuber-Nerd Award,"""A developer's playground doesn't end at the codebase.""
+
+For someone whose passion for coding extends beyond application development. From investigating complex technical issues to working with CI/CD pipelines and Kubernetes, he is always eager to understand how things work. His willingness to dive deep into technical challenges and collaborate with our Principal Engineer makes him the team's go-to developer for CI/CD pipeline concerns.",Milbert Baguios|Tech Lead;Charisa Taguibao-Santos|Captain;Carlo Ricohermoso|Manager
+Jenny Dignom,Doraemon,The Spec-ialist Award,"""Behind every well-defined API is someone who knows the spec.""
+
+For someone who has become the team's go-to person for our recent API development initiatives. From API implementation and OpenAPI specifications to API publishing, she has shown adaptability and a willingness to learn. Her growing knowledge and contributions in this area have helped the team deliver its API development requirements.",Milbert Baguios|Tech Lead;Charisa Taguibao-Santos|Captain;Carlo Ricohermoso|Manager

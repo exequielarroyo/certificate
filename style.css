@@ -13,7 +13,7 @@ body { font-family: system-ui, sans-serif; background: #e9eee4; margin: 0; paddi
 #bar { height: 100%; width: 0; background: #7cb342; }
 
 /* Certificate: fixed 1400x990 canvas, scaled to fit */
-.cert { position: relative; width: 1400px; height: 990px; background: linear-gradient(135deg, #f1f8e9 0%, #fff 40%, #fff 70%, #eef6e6 100%); overflow: hidden; text-align: center; color: #333; }
+.cert { position: relative; width: 1400px; height: 990px; background: #fff; overflow: hidden; text-align: center; color: #333; }
 .cert svg.deco { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cert > * { position: absolute; }
 .cert .logos { top: 40px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 50px; height: 100px; }
@@ -22,13 +22,12 @@ body { font-family: system-ui, sans-serif; background: #e9eee4; margin: 0; paddi
 .cert .title span { display: block; text-align: center; }
 .cert .award { top: 270px; left: 0; right: 0; font: 500 54px 'Cormorant Garamond', serif; }
 .cert .presented { top: 335px; left: 0; right: 0; font: 500 24px 'Cormorant Garamond', serif; text-transform: uppercase; }
-.cert .name { top: 375px; left: 170px; right: 170px; white-space: nowrap; font: 400 130px/1.2 'Mrs Saint Delafield', cursive; }
-.cert .line { top: 505px; left: 290px; width: 820px; border-top: 1px solid #2e3a9c; }
-.cert .tagline { top: 548px; left: 230px; right: 230px; white-space: nowrap; font: italic 700 22px 'Playfair Display', serif; }
-.cert .desc { top: 585px; left: 230px; right: 230px; height: 140px; overflow: hidden; font: italic 400 21px/1.5 'Playfair Display', serif; }
+.cert .name { top: 378px; left: 170px; right: 170px; white-space: nowrap; font: 400 130px/1.2 'Mrs Saint Delafield', cursive; }
+.cert .line { top: 500px; left: 290px; width: 820px; border-top: 1px solid #2e3a9c; }
+.cert .desc { top: 530px; left: 230px; right: 230px; height: 187px; box-sizing: border-box; overflow: hidden; white-space: pre-line; font: italic 400 21px/1.5 'Playfair Display', serif; }
 .cert .date { top: 725px; left: 0; right: 0; font: 400 24px 'Playfair Display', serif; }
 .cert .seal { top: 765px; left: 635px; width: 130px; height: 130px; }
-.cert .gold { box-sizing: border-box; border-radius: 50%; border: 8px dotted #c9961a; background: radial-gradient(circle at 40% 35%, #fff3a0 0%, #e2b52a 60%, #a8780f 100%); box-shadow: inset 0 0 0 3px #f6dc7a, inset 0 0 14px 4px #a8780f66; }
+.cert .trophy { top: 752px; left: 625px; width: 150px; height: 150px; object-fit: contain; }
 .cert .sigline { bottom: 46px; left: 100px; right: 100px; border-top: 1px solid #8bc34a; }
 .cert .sigs { bottom: 20px; left: 180px; right: 180px; display: flex; justify-content: space-around; }
 .cert .sig b { display: block; font: 700 32px/1 'Playfair Display', serif; padding-bottom: 8px; }
@@ -50,8 +49,7 @@ body { font-family: system-ui, sans-serif; background: #e9eee4; margin: 0; paddi
 .cert.glass .name { top: 360px; left: 150px; right: 150px; font: 300 96px/1.2 'Outfit', sans-serif; color: #1b2340; }
 .cert.glass .team { display: block; top: 488px; left: 0; right: 0; font: 500 22px 'Inter', sans-serif; color: #5b6cff; }
 .cert.glass .line { top: 530px; left: 570px; width: 260px; height: 4px; border: 0; border-radius: 2px; background: linear-gradient(90deg, #7ee8fa, #a78bfa, #f9a8d4); }
-.cert.glass .tagline { top: 556px; left: 160px; right: 160px; font: italic 600 22px 'Inter', sans-serif; color: #3b4cca; }
-.cert.glass .desc { top: 598px; left: 160px; right: 160px; height: 135px; font: 400 20px/1.6 'Inter', sans-serif; color: #343b5a; }
+.cert.glass .desc { top: 566px; left: 160px; right: 160px; height: 168px; box-sizing: border-box; white-space: pre-line; font: 400 20px/1.6 'Inter', sans-serif; color: #343b5a; }
 .cert.glass .date { top: 742px; font: 500 20px 'Inter', sans-serif; color: #6a7190; }
 .cert.glass .seal { top: 784px; left: 672px; width: 56px; height: 56px; }
 .cert.glass .orb { box-sizing: border-box; border-radius: 50%; border: 4px solid #b9a6fb; background: radial-gradient(circle at 35% 30%, #fff 0%, #e3ebff 55%, #bccaff 100%); }

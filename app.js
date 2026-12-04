@@ -2,6 +2,7 @@ const $ = id => document.getElementById(id);
 const stage = $('stage'), slide = $('slide'), bar = $('bar');
 const playBtn = $('playBtn'), pdfBtn = $('pdfBtn');
 const W = 1400, H = 990;
+const CERT_DATE = 'December 11, 2026';
 let awards = [], idx = 0, playing = true, timer = null, started = 0, raf = null;
 let layout = (new URLSearchParams(location.search).get('layout') || localStorage.getItem('layout')) === 'glass' ? 'glass' : 'classic';
 const bgVideo = $('bgVideo');
@@ -15,22 +16,27 @@ function applyLayout() {
 $('layout').onchange = e => { layout = e.target.value; localStorage.setItem('layout', layout); applyLayout(); };
 
 const DECO = (() => {
-  const side = `
-    <polyline points="-20,260 190,520 -20,780" />
-    <polyline points="-20,520 100,640 -20,760" />
-    <polyline points="-20,720 140,860 -20,1020" />`;
-  return `<svg class="deco" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e3d596"/><stop offset=".5" stop-color="#bfd26f"/><stop offset="1" stop-color="#8bc34a"/>
+  // Coordinates traced from the reference art in a 1088x770 space; the right side is the left rotated 180°
+  const ext = ([a, b, c]) => {
+    const out = (p, q) => [p[0] - 40, p[1] + (p[1] - q[1]) / (q[0] - p[0]) * 40];
+    return [out(a, b), b, out(c, b)];
+  };
+  const left = [[[0, 143], [168, 328], [0, 513]], [[0, 273], [60, 341], [0, 408]], [[0, 319], [131, 463], [0, 607]]].map(ext);
+  const right = left.map(p => p.map(([x, y]) => [1088 - x, 754 - y]));
+  const pl = list => list.map(p => `<polyline points="${p.map(q => q.join(',')).join(' ')}"/>`).join('');
+  return `<svg class="deco" viewBox="0 0 1088 770" preserveAspectRatio="none">
+    <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="125" x2="0" y2="640">
+      <stop offset="0" stop-color="#e5d79a"/><stop offset="1" stop-color="#8bc53f"/>
     </linearGradient></defs>
-    <polygon points="0,0 560,0 0,560" fill="#e8f3dc" opacity=".6"/>
-    <polygon points="1400,990 1400,560 960,990" fill="#e1eed3" opacity=".6"/>
-    <g fill="none" stroke="url(#g)"     stroke-width="30" stroke-linejoin="miter">${side}</g>
-        <g fill="none" stroke="url(#g)" stroke-width="30" stroke-linejoin="miter" transform="translate(${W},0) scale(-1,1)">${side}</g>
+    <polygon points="0,0 677,0 0,715" fill="#f8fcf4"/>
+    <polygon points="0,0 430,0 167,247 0,72" fill="#f2f9ea"/>
+    <polygon points="1088,770 411,770 1088,55" fill="#f8fcf4"/>
+    <polygon points="1088,770 658,770 921,523 1088,698" fill="#f2f9ea"/>
+    <g fill="none" stroke="url(#g)" stroke-width="23" stroke-linejoin="miter" stroke-miterlimit="10">${pl(left)}${pl(right)}</g>
   </svg>`;
 })();
 
-const SEAL = `<div class="seal gold"></div>`;
+const SEAL = `<img class="seal trophy" src="assets/trophy.png">`;
 
 const ORB = `<div class="seal orb"></div>`;
 
@@ -50,9 +56,8 @@ function certHTML(a) {
     <div class="name">${esc(a.Employee)}</div>
     <div class="team">${esc(a.Team)}</div>
     <div class="line"></div>
-    <div class="tagline">${a.Tagline ? '“' + esc(a.Tagline) + '”' : ''}</div>
     <div class="desc">${esc(a.Description)}</div>
-    <div class="date">${esc(a.Date)}</div>
+    <div class="date">${CERT_DATE}</div>
     ${glass ? ORB : SEAL}
     <div class="sigline" ${sigs ? '' : 'hidden'}></div><div class="sigs">${sigs}</div>
   </div>`;
@@ -69,12 +74,31 @@ function fitCert(root) {
   if (tooWide()) {
     title.style.whiteSpace = 'normal';
     title.style.lineHeight = '1.05';
+    span.style.width = title.clientWidth + 'px';
     shrink(title, () => span.offsetHeight > title.clientHeight, 30);
+    // balance lines: narrowest width that keeps the same line count
+    const h = span.offsetHeight;
+    let lo = 0, hi = title.clientWidth;
+    while (hi - lo > 4) {
+      const mid = (lo + hi) / 2;
+      span.style.width = mid + 'px';
+      if (span.offsetHeight > h) lo = mid; else hi = mid;
+    }
+    span.style.width = Math.ceil(hi) + 4 + 'px';
   }
   const wide = el => el.scrollWidth > el.clientWidth;
   shrink(root.querySelector('.name'), wide, 60);
-  shrink(root.querySelector('.tagline'), wide, 14);
-  shrink(root.querySelector('.desc'), el => el.scrollHeight > el.clientHeight, 13);
+  const desc = root.querySelector('.desc');
+  const glass = root.classList.contains('glass');
+  let fs = glass ? 26 : 29;
+  desc.style.fontSize = fs + 'px';
+  while (desc.scrollHeight > desc.clientHeight && fs > 13) desc.style.fontSize = (fs -= 1) + 'px';
+  // Center the text block vertically in its box so short descriptions don't leave a gap above the date
+  const range = document.createRange();
+  range.selectNodeContents(desc);
+  const scale = desc.getBoundingClientRect().height / desc.offsetHeight || 1;
+  const gap = desc.clientHeight - range.getBoundingClientRect().height / scale;
+  if (gap > 0) desc.style.paddingTop = Math.floor(gap / 2) + 'px';
 }
 
 function fit() {
@@ -138,15 +162,66 @@ function loadRows(rows) {
 }
 
 const parseText = t => Papa.parse(t, { header: true, skipEmptyLines: true }).data;
+const srcSel = $('source'), ALL = '__all__', TEST_FILE = 'awards.csv';
+const fileLabel = f => f === TEST_FILE ? 'Test data (awards.csv)' : f.replace(/\.csv$/i, '').replace(/^.*?\(([^)]+)\)$/, '$1');
+let dataFiles = [];
+
+async function discoverFiles() {
+  const found = new Set();
+  try {
+    const m = await fetch('data/index.json').then(r => r.ok ? r.json() : []);
+    m.forEach(f => found.add(f));
+  } catch {}
+  try {
+    const html = await fetch('data/').then(r => r.ok ? r.text() : '');
+    [...html.matchAll(/href="([^"]+\.csv)"/gi)].forEach(x => found.add(decodeURIComponent(x[1]).split(/[\\/]/).pop()));
+  } catch {}
+  return [...found].sort((a, b) => (a === TEST_FILE) - (b === TEST_FILE) || a.localeCompare(b));
+}
+
+const fetchRows = f => fetch('data/' + encodeURIComponent(f)).then(r => { if (!r.ok) throw new Error(f); return r.text(); }).then(parseText);
+
+async function loadSource(v) {
+  localStorage.setItem('source', v);
+  try {
+    const real = dataFiles.filter(f => f !== TEST_FILE);
+    const rows = v === ALL ? (await Promise.all(real.map(fetchRows))).flat() : await fetchRows(v);
+    idx = 0;
+    loadRows(rows);
+  } catch (e) { $('status').textContent = 'Could not load ' + e.message; }
+}
+
+srcSel.onchange = () => loadSource(srcSel.value);
 
 $('csvFile').addEventListener('change', e => {
   const f = e.target.files[0];
-  if (f) f.text().then(t => loadRows(parseText(t)));
+  if (f) f.text().then(t => {
+    let o = [...srcSel.options].find(x => x.value === '__upload__');
+    if (!o) { o = new Option('', '__upload__'); srcSel.add(o); }
+    o.textContent = f.name + ' (uploaded)';
+    srcSel.value = '__upload__';
+    idx = 0;
+    loadRows(parseText(t));
+  });
+  e.target.value = '';
 });
 
-fetch(new URLSearchParams(location.search).get('csv') || 'data/awards.csv').then(r => { if (!r.ok) throw 0; return r.text(); })
-  .then(t => loadRows(parseText(t)))
-  .catch(() => { $('status').textContent = 'Could not load data/awards.csv automatically. Use "Load CSV" to pick it.'; });
+(async function init() {
+  const custom = new URLSearchParams(location.search).get('csv');
+  if (custom) {
+    fetch(custom).then(r => r.text()).then(t => loadRows(parseText(t)))
+      .catch(() => { $('status').textContent = 'Could not load ' + custom; });
+    return;
+  }
+  dataFiles = await discoverFiles();
+  if (!dataFiles.length) { $('status').textContent = 'No CSV files found in data/. Use "Load CSV" to pick one.'; return; }
+  const real = dataFiles.filter(f => f !== TEST_FILE);
+  if (real.length > 1) srcSel.add(new Option(`All data files (${real.length})`, ALL));
+  dataFiles.forEach(f => srcSel.add(new Option(fileLabel(f), f)));
+  const saved = localStorage.getItem('source');
+  srcSel.value = [...srcSel.options].some(o => o.value === saved) ? saved : srcSel.options[0].value;
+  loadSource(srcSel.value);
+})();
 
 function coverFrame(img) {
   const c = document.createElement('canvas');
