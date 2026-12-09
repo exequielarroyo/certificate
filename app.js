@@ -102,8 +102,11 @@ function fitCert(root) {
 }
 
 function fit() {
-  const s = stage.clientWidth / W;
-  slide.style.transform = `scale(${s})`;
+  const pres = document.body.classList.contains('presenting');
+  const sw = stage.clientWidth, sh = stage.clientHeight;
+  const s = pres ? Math.min(sw / W, sh / H) : sw / W;
+  const x = pres ? (sw - W * s) / 2 : 0, y = pres ? (sh - H * s) / 2 : 0;
+  slide.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
 }
 window.addEventListener('resize', fit);
 
@@ -114,6 +117,7 @@ function show(i, animate = true) {
     slide.innerHTML = certHTML(awards[idx]);
     fitCert(slide.firstElementChild);
     slide.classList.remove('fade');
+    spawnFx(awards[idx].Award);
   };
   if (animate) { slide.classList.add('fade'); setTimeout(draw, 300); } else draw();
   $('counter').textContent = `${idx + 1} / ${awards.length}`;
@@ -134,6 +138,8 @@ function restartTimer() {
 function setPlaying(p) {
   playing = p;
   playBtn.textContent = p ? '⏸ Pause' : '▶ Play';
+  $('pPlay').textContent = p ? '⏸' : '▶';
+  document.body.classList.toggle('paused', !p);
   restartTimer();
 }
 
@@ -141,6 +147,54 @@ $('prevBtn').onclick = () => show(idx - 1);
 $('nextBtn').onclick = () => show(idx + 1);
 playBtn.onclick = () => setPlaying(!playing);
 $('interval').onchange = restartTimer;
+
+// Presentation mode
+const fx = $('fx');
+function spawnFx(text) {
+  fx.querySelectorAll('.fly').forEach(n => n.remove());
+  if (!document.body.classList.contains('presenting')) return;
+  const t = (text || '').split('\n')[0].trim();
+  [[8, 1], [30, -1], [62, 1], [84, -1]].forEach(([top, dir], i) => {
+    const d = document.createElement('div');
+    d.className = 'fly ' + (dir > 0 ? 'ltr' : 'rtl');
+    d.textContent = t;
+    d.style.top = top + '%';
+    d.style.animationDelay = (i * 0.25) + 's';
+    fx.appendChild(d);
+  });
+}
+function setPresenting(on) {
+  document.body.classList.toggle('presenting', on);
+  if (on) {
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    spawnFx(awards[idx] && awards[idx].Award);
+    wakeUi();
+  } else {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    spawnFx('');
+  }
+  fit();
+}
+$('presentBtn').onclick = () => setPresenting(true);
+$('exitBtn').onclick = () => setPresenting(false);
+let uiTimer;
+function wakeUi() {
+  if (!document.body.classList.contains('presenting')) return;
+  document.body.classList.add('show-ui');
+  clearTimeout(uiTimer);
+  uiTimer = setTimeout(() => document.body.classList.remove('show-ui'), 3000);
+}
+['mousemove', 'mousedown', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, wakeUi));
+$('pPrev').onclick = () => show(idx - 1);
+$('pNext').onclick = () => show(idx + 1);
+$('pPlay').onclick = () => setPlaying(!playing);
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && document.body.classList.contains('presenting')) setPresenting(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.body.classList.contains('presenting')) setPresenting(false);
+  else if ((e.key === 'p' || e.key === 'P') && !/INPUT|SELECT/.test(e.target.tagName)) setPresenting(!document.body.classList.contains('presenting'));
+});
 document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') show(idx - 1);
   else if (e.key === 'ArrowRight') show(idx + 1);

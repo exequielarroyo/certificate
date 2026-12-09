@@ -12,6 +12,29 @@ body { font-family: system-ui, sans-serif; background: #e9eee4; margin: 0; paddi
 #progress { max-width: 1400px; margin: 6px auto; height: 4px; background: #cfd8c4; }
 #bar { height: 100%; width: 0; background: #7cb342; }
 
+/* Presentation mode */
+#fx, #exitBtn, #pNav { display: none; }
+body.presenting #pNav { display: flex; position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); gap: 10px; z-index: 6; opacity: 0; transition: opacity .3s; }
+body.presenting #pNav button { background: #0008; color: #fff; border: 1px solid #fff5; border-radius: 50%; width: 44px; height: 44px; font-size: 16px; cursor: pointer; }
+body.presenting.show-ui #pNav, body.presenting #pNav:focus-within { opacity: 1; }
+body.presenting { background: #000; padding: 0; overflow: hidden; }
+body.presenting .controls, body.presenting #status { display: none; }
+body.presenting #stage { position: fixed; inset: 0; transform: none; width: 100vw; height: 100vh; aspect-ratio: auto; max-width: none; margin: 0; box-shadow: none; background: linear-gradient(135deg, #f8fcf4, #eaf4de); }
+body.presenting #progress { position: fixed; left: 0; right: 0; bottom: 0; max-width: none; margin: 0; height: 3px; background: transparent; z-index: 5; opacity: .7; }
+body.presenting #fx { display: block; position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+body.presenting #exitBtn { display: block; position: absolute; top: 12px; right: 12px; z-index: 6; background: #0008; color: #fff; border: 1px solid #fff5; border-radius: 4px; padding: .4rem .8rem; cursor: pointer; opacity: 0; transition: opacity .3s; }
+body.presenting.show-ui #exitBtn, body.presenting #exitBtn:focus { opacity: 1; }
+body.presenting:not(.show-ui) { cursor: none; }
+#shine { position: absolute; top: -10%; bottom: -10%; width: 28%; left: -40%; background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,.0) 20%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 80%, transparent 100%); transform: skewX(-20deg); mix-blend-mode: soft-light; animation: shine 4.5s ease-in-out infinite; }
+@keyframes shine { 0% { left: -40%; } 55%, 100% { left: 140%; } }
+.fly { position: absolute; left: 0; white-space: nowrap; font: italic 800 8vw/1 'Sora', 'Inter', sans-serif; text-transform: uppercase; color: transparent; -webkit-text-stroke: 2px rgba(124,179,66,.55); opacity: 0; will-change: transform, opacity; }
+.fly.ltr { animation: flyL 3.2s cubic-bezier(.2,.7,.2,1) both; }
+.fly.rtl { animation: flyR 3.2s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes flyL { 0% { transform: translateX(-110%) skewX(-12deg); opacity: 0; } 25% { opacity: .5; } 100% { transform: translateX(110vw) skewX(-12deg); opacity: 0; } }
+@keyframes flyR { 0% { transform: translateX(110vw) skewX(-12deg); opacity: 0; } 25% { opacity: .5; } 100% { transform: translateX(-110%) skewX(-12deg); opacity: 0; } }
+body.presenting #slide:not(.fade) .cert { animation: pop .7s cubic-bezier(.2,.8,.2,1); }
+@keyframes pop { from { transform: scale(.96); } to { transform: scale(1); } }
+
 /* Certificate: fixed 1400x990 canvas, scaled to fit */
 .cert { position: relative; width: 1400px; height: 990px; background: #fff; overflow: hidden; text-align: center; color: #333; }
 .cert svg.deco { position: absolute; inset: 0; width: 100%; height: 100%; }

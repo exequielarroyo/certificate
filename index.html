@@ -6,7 +6,7 @@
 <title>Developer Awards 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600&family=Outfit:wght@300;400&family=Sora:wght@400;600&family=Mrs+Saint+Delafield&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <div class="controls">
@@ -33,16 +33,17 @@
   <span id="counter"></span>
   <span class="spacer"></span>
   <label class="btn secondary">Load CSV<input type="file" id="csvFile" accept=".csv" hidden></label>
+  <button id="presentBtn" class="btn secondary" title="Presentation mode (P)">🎬 Present</button>
   <button id="pdfBtn" class="btn" disabled>Print all to PDF</button>
 </div>
 <p id="status"></p>
-<div id="stage"><video id="bgVideo" src="assets/bg.mp4" muted loop playsinline preload="auto"></video><div id="slide"></div></div>
+<div id="stage"><video id="bgVideo" src="assets/bg.mp4" muted loop playsinline preload="auto"></video><div id="slide"></div><div id="fx"><div id="shine"></div></div><button id="exitBtn" title="Exit (Esc)">✕ Exit</button><div id="pNav"><button id="pPrev" title="Previous (←)">◀</button><button id="pPlay" title="Play / Pause (Space)">⏸</button><button id="pNext" title="Next (→)">▶</button></div></div>
 <div id="progress"><div id="bar"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="assets/logos.js?v=3"></script>
 <script src="assets/frames.js?v=5"></script>
-<script src="app.js?v=14"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>
