@@ -208,7 +208,7 @@ const loadFonts = () => Promise.all([
 ].map(f => document.fonts.load(f, 'AaBb'))).catch(() => {});
 
 function loadRows(rows) {
-  awards = rows.filter(r => r.Employee && r.Employee.trim());
+  awards = rows.filter(r => (r.Employee && r.Employee.trim()) || (r.Award && r.Award.trim()));
   pdfBtn.disabled = !awards.length;
   $('status').textContent = awards.length ? '' : 'No certificates found.';
   fit();
